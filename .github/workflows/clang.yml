@@ -11,8 +11,37 @@ env:
   llvm_url: https://github.com/llvm/llvm-project
 
 jobs:
+  activity:
+    name: Push Build Start Commit
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Create empty commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          BUILD_TIME=$(date '+%Y-%m-%d %H:%M:%S %Z')
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+              git commit --allow-empty \
+                "Scheduled build started at ${BUILD_TIME}"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+              echo "Manual build started at ${BUILD_TIME}"
+          fi
+
   cloning:
     name: Cloning Project (llvm source)
+    needs: activity
     runs-on: ubuntu-latest
     container:
       image: mhmmdfdlyas/dockerfile:t-ubuntu
