@@ -2,8 +2,6 @@ name: LLVM Toolchain Build
 
 on:
   workflow_dispatch:
-    branches:
-      - main
 
   schedule:
     - cron: '0 17 * * 5'
