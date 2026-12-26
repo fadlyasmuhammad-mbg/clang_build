@@ -70,7 +70,7 @@ jobs:
       - name: Clone LLVM source
         run: |
           git clone --single-branch "${llvm_url}" -b main src/llvm-project --depth=1
-          sed -i 's/set(LLVM_VERSION_SUFFIX.*/set(LLVM_VERSION_SUFFIX "")/' \
+          sed -i 's/set(LLVM_VERSION_SUFFIX.*/set(LLVM_VERSION_SUFFIX "-rt")/' \
             src/llvm-project/cmake/Modules/LLVMVersion.cmake
 
       - name: Cache llvm source
